@@ -1,0 +1,48 @@
+MinecraftServer	net.minecraft.server.MinecraftServer
+MinecraftServer.overworld	overworld	m_129783_	method_30002	D
+MinecraftServer.getAllLevels	getAllLevels	m_129785_	method_3738	F
+MinecraftServer.getPlayerList	getPlayerList	m_6846_	method_3760	ac
+MinecraftServer.getCommands	getCommands	m_129892_	method_3734	aC
+MinecraftServer.createCommandSourceStack	createCommandSourceStack	m_129893_	method_3739	aD
+PlayerList	net.minecraft.server.players.PlayerList	alk	net.minecraft.class_3324
+PlayerList.getPlayers	getPlayers	m_11314_	method_14571	t
+Player	net.minecraft.world.entity.player.Player	byo	net.minecraft.class_1657	net.minecraft.world.entity.player.EntityHuman
+Player.getGameProfile	getGameProfile	m_36316_	method_7334	fM
+Entity	net.minecraft.world.entity.Entity	bfj	net.minecraft.class_1297
+Entity.getX	getX	m_20185_	method_23317	dn
+Entity.getZ	getZ	m_20189_	method_23321	dt
+Entity.level	level	m_9236_	method_37908	dI
+Level	net.minecraft.world.level.Level	cmm	net.minecraft.class_1937	net.minecraft.world.level.World
+Level.getSharedSpawnPos	getSharedSpawnPos	m_220360_	method_43126	R
+Level.dimension	dimension	m_46472_	method_27983	ac
+ResourceKey	net.minecraft.resources.ResourceKey	acp	net.minecraft.class_5321
+ResourceKey.location	location	m_135782_	method_29177	a
+Commands	net.minecraft.commands.Commands	dt	net.minecraft.class_2170	net.minecraft.commands.CommandDispatcher
+Commands.getDispatcher	getDispatcher	m_82094_	method_9235	a
+ServerLevel	net.minecraft.server.level.ServerLevel	aif	net.minecraft.class_3218	net.minecraft.server.level.WorldServer
+ServerLevel.getChunkSource	getChunkSource	m_7726_	method_14178	k
+ServerLevel.getChunkSource	getChunkSource	m_7726_	J
+ServerChunkCache	net.minecraft.server.level.ServerChunkCache	aid	net.minecraft.class_3215	net.minecraft.server.level.ChunkProviderServer
+ServerChunkCache.getChunkNow	getChunkNow	m_7131_	a
+ChunkAccess	net.minecraft.world.level.chunk.ChunkAccess	ddx	net.minecraft.class_2791	net.minecraft.world.level.chunk.IChunkAccess
+ChunkAccess.getHeight	getHeight	m_5885_	method_12005	a
+LevelChunk	net.minecraft.world.level.chunk.LevelChunk	dei	net.minecraft.class_2818	net.minecraft.world.level.chunk.Chunk
+LevelChunk.getBlockState	getBlockState	m_8055_	a_
+Heightmap$Types	net.minecraft.world.level.levelgen.Heightmap$Types	dhk$a	net.minecraft.class_2902$class_2903	net.minecraft.world.level.levelgen.HeightMap$Type
+Heightmap$Types.WORLD_SURFACE	WORLD_SURFACE	field_13202	b
+BlockBehaviour$BlockStateBase	net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase	dca$a	net.minecraft.class_4970$class_4971	net.minecraft.world.level.block.state.BlockBase$BlockData
+BlockBehaviour$BlockStateBase.getBlock	getBlock	m_60734_	method_26204	b
+Block	net.minecraft.world.level.block.Block	cpn	net.minecraft.class_2248
+Block.builtInRegistryHolder	builtInRegistryHolder	m_204297_	method_40142	q
+Holder$Reference	net.minecraft.core.Holder$Reference	he$c	net.minecraft.class_6880$class_6883	net.minecraft.core.Holder$c
+Holder$Reference.key	key	m_205785_	method_40237	g
+MapColor	net.minecraft.world.level.material.MapColor	dxi	net.minecraft.class_3620	net.minecraft.world.level.material.MaterialMapColor
+MapColor.col	col	f_283871_	field_16011	ak
+Vec3i	net.minecraft.core.Vec3i	hz	net.minecraft.class_2382	net.minecraft.core.BaseBlockPosition
+Vec3i.getX	getX	m_123341_	method_10263	u
+Vec3i.getZ	getZ	m_123343_	method_10260	w
+BlockPos	net.minecraft.core.BlockPos	gu	net.minecraft.class_2338	net.minecraft.core.BlockPosition
+BlockGetter	net.minecraft.world.level.BlockGetter	cls	net.minecraft.class_1922	net.minecraft.world.level.IBlockAccess
+BlockGetter.getBlockState	getBlockState	m_8055_	method_8320	a_
+ChunkSource	net.minecraft.world.level.chunk.ChunkSource	deb	net.minecraft.class_2802	net.minecraft.world.level.chunk.IChunkProvider
+ChunkSource.getChunkNow	getChunkNow	m_7131_	method_21730	a

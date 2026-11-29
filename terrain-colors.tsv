@@ -1,0 +1,22 @@
+# RGB and matching block-id fragments, in priority order. The last row is the fallback.
+192b28	=air =cave_air =void_air
+405fba	water seagrass kelp bubble_column
+d65d22	lava magma
+e5eaec	snow quartz
+92c7e4	ice
+af6846	red_sand terracotta
+dacb90	sand end_stone birch
+497a3b	leaves moss azalea vine
+78a84f	grass fern lily
+813d41	netherrack wart crimson
+34847f	warped
+866246	dirt mud podzol root
+997848	log wood planks stem
+50505a	deepslate basalt blackstone
+999b9b	gravel clay
+f5cf47	gold_block raw_gold_block
+58d6d0	diamond_block
+479749	emerald_block
+b34938	redstone_block
+9c694d	copper
+858586	*

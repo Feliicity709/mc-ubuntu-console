@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方块控制台 · Minecraft Java</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span><div><strong>方块控制台</strong><small>MINECRAFT JAVA</small></div></div>
+      <h1>登录管理面板</h1>
+      <p>输入初始化面板时生成的访问密钥。</p>
+      <label>访问密钥<input id="token" type="password" required autocomplete="current-password" placeholder="输入面板访问密钥"></label>
+      <button class="primary">登录</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span><div><strong>方块控制台</strong><small>MINECRAFT JAVA</small></div></div>
+      <div class="side-body">
+        <label class="side-label" for="server-select">服务端实例</label>
+        <select id="server-select" class="server-select" aria-label="当前服务端"></select>
+        <nav id="nav" aria-label="面板页面">
+          <button data-view="overview" aria-current="page"><span aria-hidden="true">▥</span>运行概览</button>
+          <button data-view="console"><span aria-hidden="true">›_</span>实时控制台</button>
+          <button data-view="world"><span aria-hidden="true">▧</span>世界地图</button>
+          <button data-view="settings"><span aria-hidden="true">⚙</span>服务端设置</button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom"><span class="host-indicator"><i></i> Ubuntu 管理面板</span><button id="logout" class="text-button">退出登录</button></div>
+    </aside>
+    <main>
+      <header class="topbar"><div id="breadcrumb">服务端 / 运行概览</div><button class="primary new-server" data-open="upload">＋ 添加服务端</button></header>
+      <div class="workspace">
+        <div id="empty" class="empty card" hidden>
+          <span class="brand-mark" aria-hidden="true">▦</span>
+          <h1>添加你的第一个服务端</h1>
+          <p>上传 Java 版服务端压缩包，或注册 Ubuntu 上已有的服务端目录。</p>
+          <div class="actions"><button class="primary" data-open="upload">上传服务端包</button><button data-open="adopt">注册已有目录</button></div>
+        </div>
+        <div id="selected" hidden>
+          <section class="hero">
+            <div class="identity"><div class="instance-avatar"><span aria-hidden="true">▦</span><img id="hero-icon" alt="" hidden></div><div><div class="instance-type">JAVA 版服务端</div><h1 id="instance-title"></h1><div class="subline"><span id="phase" class="phase"><i></i><span></span></span><span id="version" class="version"></span></div></div></div>
+            <div class="actions"><button id="setup-button" data-action="setup" hidden>运行安装</button><button id="cancel-setup" data-action="cancel-setup" hidden>取消安装</button><button id="stop" data-action="stop" class="danger" disabled>停止</button><button id="start" data-action="start" class="primary">▶ 启动</button></div>
+          </section>
+          <section id="view-overview" class="view">
+            <div class="stat-grid">
+              <article class="card stat"><header><h2>主机 CPU</h2><span class="stat-symbol">▥</span></header><strong id="cpu">—</strong><small id="cpu-note">等待采样</small><canvas id="cpu-chart" aria-label="主机 CPU 使用趋势"></canvas></article>
+              <article class="card stat"><header><h2>主机内存</h2><span class="stat-symbol">▤</span></header><strong id="memory">—</strong><small id="memory-note">等待采样</small><canvas id="memory-chart" aria-label="主机内存使用趋势"></canvas></article>
+              <article class="card stat"><header><h2>服务端磁盘</h2><span class="stat-symbol">▣</span></header><strong id="disk">—</strong><small id="disk-note">等待采样</small><div class="progress"><progress id="disk-meter" max="100" value="0"></progress></div></article>
+              <article class="card stat"><header><h2>在线玩家</h2><span class="stat-symbol">♙</span></header><strong id="players">—</strong><small id="player-note">等待连接游戏端口</small><div class="progress"><progress id="players-meter" max="100" value="0"></progress></div></article>
+            </div>
+            <div class="overview-grid">
+              <article class="card log-preview"><header class="card-header"><div><h2>控制台输出</h2><p>最近的服务端日志</p></div><button data-go="console" class="small">打开控制台 ↗</button></header><pre id="recent" class="terminal" aria-label="最近的日志"></pre></article>
+              <div class="stack">
+                <article class="card detail"><header class="card-header"><div><h2>服务端进程</h2><p>当前实例及其子进程</p></div></header><dl><div><dt>CPU 占用</dt><dd id="process-cpu">—</dd></div><div><dt>驻留内存</dt><dd id="process-ram">—</dd></div><div><dt>运行时长</dt><dd id="uptime">—</dd></div></dl></article>
+                <article class="card detail"><header class="card-header"><div><h2>玩家列表</h2><p id="list-source">服务端提供的玩家名称</p></div></header><div id="player-list" class="player-list">—</div></article>
+              </div>
+            </div>
+          </section>
+          <section id="view-console" class="view" hidden>
+            <article class="card console"><header class="card-header"><div><h2>实时控制台</h2><p>向当前服务端发送 Minecraft 指令</p></div><label class="inline"><input id="autoscroll" type="checkbox" checked>自动滚动</label></header>
+              <pre id="terminal" class="terminal" tabindex="0" aria-label="服务端日志"></pre>
+              <form id="command-form" class="command-bar"><span aria-hidden="true">›</span><input id="command" aria-label="Minecraft 指令" placeholder="输入指令，例如 list 或 say 服务器维护通知" maxlength="2000" autocomplete="off" required><button class="primary" id="send-command">发送指令</button></form>
+            </article>
+          </section>
+          <section id="view-world" class="view" hidden>
+            <div class="world-top">
+              <article class="card detail"><header class="card-header"><div><h2>出生区加载</h2><p id="spawn-text">等待服务端输出加载进度</p></div><strong class="value" id="spawn-value">—</strong></header><progress id="spawn-meter" max="100" value="0"></progress></article>
+              <article class="card detail"><header class="card-header"><div><h2>区块预生成</h2><p>从 Chunky 日志读取任务状态</p></div></header><div id="pregen">暂无预生成任务日志</div></article>
+            </div>
+            <article class="card map-card"><header class="card-header"><div><h2>区块分布</h2><p id="map-summary">读取世界的 Anvil 区域文件</p></div><div class="actions"><select id="dimension" aria-label="地图维度" disabled></select><button id="map-back" hidden>返回区域</button><button id="map-refresh">刷新</button></div></header>
+              <div class="map-frame"><canvas id="map" tabindex="0" aria-label="区块分布图。区域可点击，或使用下方坐标查看。"></canvas></div>
+              <footer class="map-footer"><span id="map-hint">区域越亮，已保存的区块越多。</span><form id="map-coords"><label>区域 X<input id="region-x" type="number" value="0" required></label><label>区域 Z<input id="region-z" type="number" value="0" required></label><button class="small">查看区块</button></form></footer>
+            </article>
+          </section>
+          <section id="view-settings" class="view" hidden>
+            <div class="settings-grid">
+              <article class="card detail"><header class="card-header"><div><h2>实例信息</h2><p>显示名称与 Ubuntu 上执行的命令</p></div></header>
+                <form id="profile-form" class="form"><label>面板标题<input id="title" maxlength="100" required></label><label>服务端目录<input id="path" class="mono" readonly></label><label>启动命令<input id="launch" class="mono" placeholder="java -Xmx4G -jar server.jar nogui" maxlength="2000"></label><label>安装命令 <span class="optional">选填</span><input id="setup" class="mono" placeholder="bash setup.sh" maxlength="2000"></label><div><button class="primary">保存实例信息</button></div></form>
+              </article>
+              <article class="card detail"><header class="card-header"><div><h2>游戏列表图标与 EULA</h2><p>图标使用 64 × 64 像素 PNG</p></div></header>
+                <div class="icon-form"><div class="instance-avatar"><span aria-hidden="true">▦</span><img id="settings-icon" alt="当前服务器图标" hidden></div><div class="stack"><input id="icon-file" type="file" accept="image/png" aria-label="选择服务器图标"><div class="actions"><button id="save-icon">保存图标</button><button id="remove-icon">清除图标</button></div></div></div>
+                <form id="eula-form" class="form eula"><div id="eula-state"></div><label id="eula-check" class="inline"><input type="checkbox" id="eula-accepted" required><span>我已阅读并同意 <a href="https://aka.ms/MinecraftEULA" target="_blank" rel="noopener noreferrer">Minecraft EULA</a></span></label><div><button id="save-eula" class="primary">记录同意</button></div></form>
+              </article>
+              <article class="card detail full"><header class="card-header"><div><h2>服务器属性</h2><p>修改前请停服，保存后在下次启动时生效。</p></div></header><form id="properties-form" class="form"><div id="properties" class="properties"></div><div><button id="save-properties" class="primary">保存服务器属性</button></div></form></article>
+              <article class="card detail full"><header class="card-header"><div><h2>游戏规则</h2><p>运行中通过 gamerule 指令查询和修改，结果显示在控制台。</p></div></header>
+                <form id="rule-form" class="rule-form"><label>规则<select id="rule-name"></select></label><label>新值<select id="rule-bool"><option value="true">开启 · true</option><option value="false">关闭 · false</option></select><input id="rule-int" type="number" value="0" min="0" max="2147483647" hidden></label><button id="query-rule" type="button">查询当前值</button><button id="set-rule" class="primary">应用规则</button><output id="rule-result"></output></form>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="deployment">
+    <div class="dialog-head"><div><h2>添加服务端</h2><p>选择一种部署方式</p></div><button id="close-deployment" class="small" aria-label="关闭">×</button></div>
+    <div class="tabs"><button type="button" data-mode="upload" aria-pressed="true">上传服务端包</button><button type="button" data-mode="adopt" aria-pressed="false">注册已有目录</button></div>
+    <form id="deploy-form" class="form"><label>面板标题<input id="deploy-title" placeholder="例如 生存服务器" maxlength="100" required></label>
+      <label id="upload-field">服务端压缩包<input id="archive" type="file" accept=".zip,.tar,.tar.gz,.tgz"><small>支持 ZIP、TAR、TAR.GZ、TGZ。请使用已整理的专用服务端包。</small></label>
+      <label id="adopt-field" hidden>Ubuntu 服务端目录<input id="adopt-path" placeholder="/srv/minecraft/survival"><small>先停掉原有启动程序，再由面板启动。</small></label>
+      <div id="upload-status" hidden aria-live="polite"><progress id="upload-progress" max="100" value="0"></progress><small id="upload-text"></small></div>
+      <p id="deploy-error" class="error" role="alert" hidden></p>
+      <div class="actions"><button class="primary" id="deploy-submit">上传并创建</button><button type="button" id="cancel-upload" hidden>取消上传</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
